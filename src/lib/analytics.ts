@@ -4,14 +4,18 @@
  */
 
 // Google Analytics event tracking
+interface WindowWithGtag extends Window {
+  gtag?: (...args: unknown[]) => void;
+}
+
 export const trackEvent = (
   action: string,
   category: string,
   label?: string,
   value?: number
 ) => {
-  if (typeof window !== 'undefined' && (window as any).gtag) {
-    (window as any).gtag('event', action, {
+  if (typeof window !== 'undefined' && (window as WindowWithGtag).gtag) {
+    (window as WindowWithGtag).gtag!('event', action, {
       event_category: category,
       event_label: label,
       value: value,
@@ -21,8 +25,8 @@ export const trackEvent = (
 
 // Page view tracking
 export const trackPageView = (url: string) => {
-  if (typeof window !== 'undefined' && (window as any).gtag) {
-    (window as any).gtag('config', process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID, {
+  if (typeof window !== 'undefined' && (window as WindowWithGtag).gtag) {
+    (window as WindowWithGtag).gtag!('config', process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID, {
       page_path: url,
     });
   }
@@ -34,7 +38,7 @@ export const trackContactFormSubmit = () => {
 };
 
 // Link click tracking
-export const trackLinkClick = (linkName: string, linkUrl: string) => {
+export const trackLinkClick = (linkName: string) => {
   trackEvent('click', 'link', linkName, undefined);
 };
 

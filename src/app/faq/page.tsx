@@ -121,7 +121,7 @@ export default function FAQ() {
                 Still have questions?
               </h2>
               <p className="text-ink-body mb-4">
-                Can't find the answer you're looking for? Please get in touch with our team.
+                Can&apos;t find the answer you&apos;re looking for? Please get in touch with our team.
               </p>
               <Link
                 href="/#contact"

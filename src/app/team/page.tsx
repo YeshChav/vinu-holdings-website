@@ -40,7 +40,7 @@ export default function Team() {
                 Our Team
               </h1>
               <p className="text-xl text-ink-body max-w-3xl mx-auto">
-                Meet the experienced professionals driving Vinu Holdings' success through strategic vision and operational excellence.
+                Meet the experienced professionals driving Vinu Holdings&apos; success through strategic vision and operational excellence.
               </p>
             </div>
 
@@ -74,7 +74,7 @@ export default function Team() {
                 Join Our Team
               </h2>
               <p className="text-ink-body mb-6">
-                We're always looking for talented individuals who share our passion for creating lasting value.
+                We&apos;re always looking for talented individuals who share our passion for creating lasting value.
               </p>
               <Link
                 href="/#contact"

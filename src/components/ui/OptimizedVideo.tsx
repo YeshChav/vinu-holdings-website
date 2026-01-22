@@ -28,14 +28,12 @@ export default function OptimizedVideo({
   poster,
   onLoad,
 }: OptimizedVideoProps) {
-  const [isInView, setIsInView] = useState(priority);
   const [shouldLoad, setShouldLoad] = useState(priority);
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (priority) {
-      setIsInView(true);
       setShouldLoad(true);
       return;
     }
@@ -44,7 +42,6 @@ export default function OptimizedVideo({
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setIsInView(true);
             // Delay loading video until user is likely to see it
             setTimeout(() => {
               setShouldLoad(true);

@@ -79,7 +79,7 @@ export default function ContactForm() {
       setTimeout(() => {
         setSubmitStatus('idle');
       }, 5000);
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
       setErrors({ submit: 'Failed to send message. Please try again later.' });
     } finally {
@@ -199,7 +199,7 @@ export default function ContactForm() {
       {submitStatus === 'success' && (
         <div className="p-3 bg-green-500/20 border border-green-400 rounded-lg" role="alert">
           <p className="text-sm text-green-400">
-            Thank you! Your message has been sent successfully. We'll get back to you soon.
+            Thank you! Your message has been sent successfully. We&apos;ll get back to you soon.
           </p>
         </div>
       )}
