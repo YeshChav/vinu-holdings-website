@@ -1,29 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand Colors - Deep Navy + Gold */
+  /* Brand Colors - Deep Navy + Refined Gold */
   --brand-blue: #1e3a8a;
-  --brand-gold: #f59e0b;
+  --brand-gold: #d4af37; /* Refined classic gold - less orange */
+  --brand-gold-light: #f4d03f; /* Lighter gold for hover states */
+  --brand-gold-dark: #b8941f; /* Darker gold for pressed states */
   
   /* Ink Colors */
   --ink-heading: #1e3a8a;
   --ink-body: #374151;
+  --ink-body-light: #6b7280; /* For secondary text */
   
   /* Surface Colors */
   --surface-base: #f8fafc;
   --surface-tint: #f1f5f9;
   
+  /* Enhanced Contact Page Colors */
+  --contact-overlay: rgba(15, 23, 42, 0.75); /* Darker overlay for better contrast */
+  --contact-text-primary: #ffffff; /* Pure white for better readability */
+  --contact-text-secondary: #e2e8f0; /* Lighter slate for better contrast */
+  --contact-panel-bg: rgba(255, 255, 255, 0.15); /* Slightly more opaque */
+  
+  /* Accent Colors for Variety */
+  --accent-teal: #0d9488; /* For success/positive states */
+  --accent-emerald: #059669; /* For growth/positive metrics */
+  --accent-slate: #475569; /* For neutral elements */
+  --success-green: #10b981;
+  --info-blue: #3b82f6;
+  --warning-amber: #f59e0b;
+  --error-red: #ef4444;
+  
   /* Finance Colors - Deep Navy + Gold Theme */
   --finance-indigo: #1e3a8a;
   --finance-emerald: #059669;
-  --finance-orange: #f59e0b;
+  --finance-gold: #d4af37; /* Updated to match brand gold */
   
   /* Legacy variables for compatibility */
-  --background: #111827;
-  --foreground: #f59e0b;
-  --primary: #f59e0b;
-  --primary-light: #fbbf24;
-  --accent: #f59e0b;
+  --background: #1e293b;
+  --foreground: #d4af37; /* Updated to refined gold */
+  --primary: #d4af37; /* Updated to refined gold */
+  --primary-light: #f4d03f; /* Updated to light gold */
+  --accent: #d4af37; /* Updated to refined gold */
   --gray-50: #1f2937;
   --gray-100: #374151;
   --gray-900: #111827;
@@ -107,7 +125,7 @@ body {
 
 /* Custom utility classes */
 .gradient-bg {
-  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
 }
 
 .gold-accent {
@@ -127,6 +145,31 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Screen reader only class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only:focus,
+.focus\:not-sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -143,4 +186,44 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary-light);
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  /* Ensure touch targets are at least 44x44px */
+  button,
+  a,
+  input[type="submit"],
+  input[type="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Prevent text size adjustment on iOS */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Improve video performance on mobile */
+  video {
+    object-fit: cover;
+    will-change: transform;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Remove hover effects on touch devices */
+  .hover\:scale-105:hover {
+    transform: none;
+  }
+  
+  /* Improve tap feedback */
+  button:active,
+  a:active {
+    opacity: 0.8;
+    transform: scale(0.98);
+  }
 }

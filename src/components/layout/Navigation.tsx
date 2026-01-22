@@ -66,7 +66,10 @@ export default function Navigation() {
                 }}
               >
                 <button
-                       className="text-white hover:text-brand-gold text-sm font-medium transition-colors duration-200 flex items-center space-x-1"
+                  aria-label="Services menu"
+                  aria-expanded={isVenturesOpen}
+                  aria-haspopup="true"
+                  className="text-white hover:text-brand-gold text-sm font-medium transition-colors duration-200 flex items-center space-x-1 focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:outline-none rounded px-2 py-1"
                 >
                   <span>SERVICES</span>
                   <svg 
@@ -82,6 +85,8 @@ export default function Navigation() {
                 {isVenturesOpen && (
                   <div 
                     className="absolute top-full left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50"
+                    role="menu"
+                    aria-label="Services submenu"
                     onMouseEnter={() => {
                       if (hoverTimeout) {
                         clearTimeout(hoverTimeout);
@@ -188,7 +193,10 @@ export default function Navigation() {
           <div className="md:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-white hover:text-brand-gold p-2 rounded-lg transition-colors duration-200 hover:bg-white/10"
+              aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
+              className="text-white hover:text-brand-gold p-2 rounded-lg transition-colors duration-200 hover:bg-white/10 focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:outline-none"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {isMobileMenuOpen ? (
@@ -204,7 +212,10 @@ export default function Navigation() {
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
           <div 
+            id="mobile-navigation"
             className="md:hidden bg-gradient-to-b from-slate-900 to-slate-800 border-t border-slate-700/30 animate-in slide-in-from-top-2 fade-in duration-300"
+            role="navigation"
+            aria-label="Mobile navigation menu"
           >
             <div className="px-2 pt-2 pb-3 space-y-1">
               {/* Mobile Navigation Links */}

@@ -50,7 +50,7 @@ export default function HeroVideo() {
   }, [currentVideo, isTransitioning]);
 
   return (
-    <div className="absolute inset-0 w-full h-full z-0">
+    <div className="absolute inset-0 w-full h-full z-0" aria-label="Hero background video">
       {/* Video 1 */}
       <video
         ref={video1Ref}
@@ -58,8 +58,10 @@ export default function HeroVideo() {
         muted
         playsInline
         loop={false}
+        preload="metadata"
         className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out"
         style={{ opacity: currentVideo === 1 ? 1 : 0 }}
+        aria-label="Investment portfolio showcase video"
       >
         <source src="/videos/hero/hero-background.mp4" type="video/mp4" />
       </video>
@@ -70,8 +72,10 @@ export default function HeroVideo() {
         muted
         playsInline
         loop={false}
+        preload="metadata"
         className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out"
         style={{ opacity: currentVideo === 2 ? 1 : 0 }}
+        aria-label="Company overview video"
       >
         <source src="/videos/hero/hero-background1.mp4" type="video/mp4" />
       </video>

@@ -3,6 +3,8 @@ import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/sections/Footer';
 import AnimatedCounter from '@/components/ui/AnimatedCounter';
 import CheckBadge from '@/components/ui/CheckBadge';
+import { PhaseNumber } from '@/components/ui/ListIndicators';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 
 export default function CafeVentures() {
@@ -35,16 +37,19 @@ export default function CafeVentures() {
       </section>
 
       {/* Vision Section */}
-      <section className="py-16 bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50">
+      <section className="py-20 bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">Our Vision</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              To create a network of premium Italian cafés that serve as community hubs, offering authentic coffee experiences and fostering connections.
-            </p>
-          </div>
+          <ScrollReveal direction="up">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">Our Vision</h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                To create a network of premium Italian cafés that serve as community hubs, offering authentic coffee experiences and fostering connections.
+              </p>
+            </div>
+          </ScrollReveal>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <ScrollReveal direction="up" delay={100}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 p-8 rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 group">
               <div className="flex justify-center mb-6">
                 <CheckBadge className="group-hover:scale-110 transition-all duration-300" />
@@ -68,7 +73,8 @@ export default function CafeVentures() {
               <h3 className="text-xl font-semibold text-ink-heading mb-4 group-hover:text-brand-gold transition-colors">Community Focus</h3>
               <p className="text-gray-600">Creating spaces where people can connect, work, and enjoy quality time in a welcoming environment.</p>
             </div>
-          </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -148,65 +154,28 @@ export default function CafeVentures() {
             
             {/* Media Content */}
             <div className="relative">
-              <div className="aspect-[4/3] bg-cover bg-center bg-no-repeat rounded-2xl shadow-2xl overflow-hidden">
+              <div className="aspect-[4/3] bg-cover bg-center bg-no-repeat rounded-2xl shadow-2xl overflow-hidden relative">
+                {/* Fallback Background Image */}
                 <div 
                   className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                   style={{
                     backgroundImage: `url('/images/ventures/cafe-interior.jpg')`
                   }}
+                  role="img"
+                  aria-label="Café interior fallback image"
                 ></div>
-                {/* Overlay removed for clean media display */}
-              </div>
-              
-              {/* Video Element */}
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover z-10 rounded-2xl"
-              >
-                <source src="/videos/sections/cafe-experience.mp4" type="video/mp4" />
-              </video>
-              
-              {/* Café Experience Overlay */}
-              <div className="absolute top-4 left-4 bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 px-3 py-2 rounded-lg z-20">
-                <div className="text-sm font-semibold text-ink-heading">Café Experience</div>
-                <div className="text-xs text-ink-body">Italian Authenticity</div>
-              </div>
-              
-              {/* Menu Highlights Overlay */}
-              <div className="absolute bottom-4 left-4 right-4 z-20">
-                <div className="bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 p-4 rounded-lg">
-                  <h4 className="font-semibold text-ink-heading mb-2">Signature Items</h4>
-                  <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div className="flex items-center gap-2">
-                      <CheckBadge className="h-6 w-6" />
-                      <span className="text-ink-body font-medium">Espresso</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckBadge className="h-6 w-6" />
-                      <span className="text-ink-body font-medium">Pastries</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckBadge className="h-6 w-6" />
-                      <span className="text-ink-body font-medium">Cappuccino</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckBadge className="h-6 w-6" />
-                      <span className="text-ink-body font-medium">Panini</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Video Controls Overlay */}
-              <div className="absolute bottom-4 right-4 z-20">
-                <button className="w-12 h-12 bg-gradient-to-br from-slate-50 via-slate-100 to-blue-50 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
-                  <svg className="w-5 h-5 text-brand-blue" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z"/>
-                  </svg>
-                </button>
+                
+                {/* Video Element - Unified Styling */}
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover rounded-2xl"
+                  style={{ zIndex: 10 }}
+                >
+                  <source src="/videos/sections/cafe-experience.mp4" type="video/mp4" />
+                </video>
               </div>
             </div>
           </div>
@@ -214,7 +183,7 @@ export default function CafeVentures() {
       </section>
 
       {/* Location Strategy */}
-      <section className="py-16 bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50">
+      <section className="py-20 bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Location Strategy</h2>
@@ -225,21 +194,21 @@ export default function CafeVentures() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-white p-8 rounded-xl shadow-lg text-center">
-              <div className="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+              <PhaseNumber number={1} />
               <h3 className="text-xl font-semibold text-gray-900 mb-4">Phase 1: Milan</h3>
               <p className="text-gray-600 mb-4">Launching our flagship location in the heart of Milan&apos;s business district.</p>
               <div className="text-sm text-blue-600 font-semibold">Status: Planning</div>
             </div>
             
             <div className="bg-white p-8 rounded-xl shadow-lg text-center">
-              <div className="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+              <PhaseNumber number={2} />
               <h3 className="text-xl font-semibold text-gray-900 mb-4">Phase 2: Rome</h3>
               <p className="text-gray-600 mb-4">Expanding to Rome&apos;s historic center and tourist areas.</p>
               <div className="text-sm text-blue-600 font-semibold">Status: Research</div>
             </div>
             
             <div className="bg-white p-8 rounded-xl shadow-lg text-center">
-              <div className="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+              <PhaseNumber number={3} />
               <h3 className="text-xl font-semibold text-gray-900 mb-4">Phase 3: Florence</h3>
               <p className="text-gray-600 mb-4">Bringing our café experience to Florence&apos;s cultural district.</p>
               <div className="text-sm text-blue-600 font-semibold">Status: Future</div>
@@ -249,7 +218,7 @@ export default function CafeVentures() {
       </section>
 
       {/* Investment Opportunity */}
-      <section className="py-16">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-black rounded-2xl p-12 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Investment Opportunity</h2>

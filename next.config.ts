@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
   output: 'export',
   images: { unoptimized: true },
   trailingSlash: true,
-  /* config options here */
+  // Headers removed - not compatible with static export
+  // Security headers can be configured via hosting provider (GitHub Pages, Vercel, etc.)
 };
 
 export default nextConfig;

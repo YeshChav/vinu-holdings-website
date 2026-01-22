@@ -3,6 +3,8 @@ import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/sections/Footer';
 import StructuredData from '@/components/seo/StructuredData';
 import CheckBadge from '@/components/ui/CheckBadge';
+import { BlueDot } from '@/components/ui/ListIndicators';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 export default function Ventures() {
   return (
@@ -41,14 +43,17 @@ export default function Ventures() {
           <div className="absolute inset-0 bg-gradient-to-r from-gray-50 to-gray-100 opacity-30"></div>
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-black mb-4 animate-in fade-in slide-in-from-bottom-4 duration-1000">Our Venture Approach</h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
-                We identify and nurture emerging businesses with strong growth potential, focusing on innovative concepts and market opportunities.
-              </p>
-            </div>
+            <ScrollReveal direction="up">
+              <div className="text-center mb-16">
+                <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">Our Venture Approach</h2>
+                <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+                  We identify and nurture emerging businesses with strong growth potential, focusing on innovative concepts and market opportunities.
+                </p>
+              </div>
+            </ScrollReveal>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <ScrollReveal direction="up" delay={100}>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:scale-110 hover:bg-brand-gold/20 transition-all duration-300 text-center group cursor-pointer">
                 <div className="flex justify-center mb-6">
                   <CheckBadge className="group-hover:scale-110 transition-all duration-300" />
@@ -73,6 +78,7 @@ export default function Ventures() {
                 <p className="text-slate-600">Our ventures create positive impact in communities while building sustainable, profitable businesses.</p>
               </div>
             </div>
+            </ScrollReveal>
           </div>
         </section>
 
@@ -151,24 +157,30 @@ export default function Ventures() {
               {/* Text Content */}
               <div className="space-y-8">
                 <div className="flex items-start">
-                  <div className="w-3 h-3 bg-brand-blue rounded-full mr-4 mt-2 flex-shrink-0"></div>
-                  <div>
+                  <div className="mt-2">
+                    <BlueDot />
+                  </div>
+                  <div className="ml-3">
                     <h3 className="text-xl font-semibold text-black mb-2">Scalable Business Model</h3>
                     <p className="text-slate-600">Clear path to scale with proven unit economics and growth potential.</p>
                   </div>
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="w-3 h-3 bg-brand-blue rounded-full mr-4 mt-2 flex-shrink-0"></div>
-                  <div>
+                  <div className="mt-2">
+                    <BlueDot />
+                  </div>
+                  <div className="ml-3">
                     <h3 className="text-xl font-semibold text-black mb-2">Strong Management Team</h3>
                     <p className="text-slate-600">Experienced leadership with relevant industry expertise and execution capability.</p>
                   </div>
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="w-3 h-3 bg-brand-blue rounded-full mr-4 mt-2 flex-shrink-0"></div>
-                  <div>
+                  <div className="mt-2">
+                    <BlueDot />
+                  </div>
+                  <div className="ml-3">
                     <h3 className="text-xl font-semibold text-black mb-2">Market Opportunity</h3>
                     <p className="text-slate-600">Large addressable market with clear customer demand and growth trends.</p>
                   </div>
@@ -177,64 +189,28 @@ export default function Ventures() {
               
               {/* Media Content - Venture Growth Chart */}
               <div className="relative">
-                <div className="aspect-[4/3] bg-cover bg-center bg-no-repeat rounded-2xl shadow-2xl overflow-hidden">
+                <div className="aspect-[4/3] bg-cover bg-center bg-no-repeat rounded-2xl shadow-2xl overflow-hidden relative">
+                  {/* Fallback Background Image */}
                   <div 
                     className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                     style={{
                       backgroundImage: `url('/images/charts/portfolio-performance.jpg')`
                     }}
+                    role="img"
+                    aria-label="Portfolio performance chart fallback image"
                   ></div>
-                  {/* Overlay removed for clean media display */}
-                </div>
-                
-                {/* Video Element */}
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="absolute inset-0 w-full h-full object-cover z-10 rounded-2xl"
-                >
-                  <source src="/videos/sections/portfolio-performance.mp4" type="video/mp4" />
-                </video>
-                
-                {/* Growth Metrics Overlay */}
-                <div className="absolute top-4 right-4 bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50 px-3 py-2 rounded-lg z-20">
-                  <div className="text-sm font-semibold text-slate-900">Growth Metrics</div>
-                  <div className="text-xs text-slate-600">Venture Performance</div>
-                </div>
-                
-                <div className="absolute bottom-4 left-4 right-4 z-20">
-                  <div className="bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50 p-4 rounded-lg">
-                    <h4 className="font-semibold text-slate-900 mb-2">Focus Sectors</h4>
-                    <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="flex items-center">
-                        <div className="w-2 h-2 bg-brand-blue rounded-full mr-2"></div>
-                        <span className="text-slate-600">Food & Beverage</span>
-                      </div>
-                      <div className="flex items-center">
-                        <div className="w-2 h-2 bg-brand-blue rounded-full mr-2"></div>
-                        <span className="text-slate-600">Lifestyle</span>
-                      </div>
-                      <div className="flex items-center">
-                        <div className="w-2 h-2 bg-brand-blue rounded-full mr-2"></div>
-                        <span className="text-slate-600">Technology</span>
-                      </div>
-                      <div className="flex items-center">
-                        <div className="w-2 h-2 bg-brand-blue rounded-full mr-2"></div>
-                        <span className="text-slate-600">Hospitality</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Video Controls Overlay */}
-                <div className="absolute bottom-4 right-4 z-20">
-                  <button className="w-12 h-12 bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
-                    <svg className="w-5 h-5 text-brand-blue" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z"/>
-                    </svg>
-                  </button>
+                  
+                  {/* Video Element - Unified Styling */}
+                  <video
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="absolute inset-0 w-full h-full object-cover rounded-2xl"
+                    style={{ zIndex: 10 }}
+                  >
+                    <source src="/videos/sections/portfolio-performance.mp4" type="video/mp4" />
+                  </video>
                 </div>
               </div>
             </div>

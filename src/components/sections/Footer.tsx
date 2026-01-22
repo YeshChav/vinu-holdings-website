@@ -14,10 +14,10 @@ const Footer: React.FC = () => {
             {/* Company Info - Left Column */}
             <div className="lg:col-span-1">
               <div className="mb-3">
-                <Logo 
-                  width={1600} 
-                  height={640} 
-                  variant="full" 
+                <Logo
+                  width={1600}
+                  height={640}
+                  variant="full"
                   color="gold"
                   className="h-28 sm:h-36 w-auto"
                   key="footer-gold-logo"
@@ -87,6 +87,14 @@ const Footer: React.FC = () => {
                     </svg>
                   </Link>
                 </li>
+                <li>
+                  <Link href="/faq" className="text-black hover:text-blue-600 transition-colors duration-200 text-sm flex items-center group">
+                    <span>FAQ</span>
+                    <svg className="w-3 h-3 ml-2 text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
+                    </svg>
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
@@ -98,7 +106,7 @@ const Footer: React.FC = () => {
             {/* Left - Copyright */}
             <div className="flex items-center space-x-4">
               <div className="w-6 h-6 bg-black rounded-full flex items-center justify-center">
-                <span className="text-white text-xs font-bold">VH</span>
+                <span className="text-black text-xs font-bold">VH</span>
               </div>
               <p className="text-black text-sm">
                 &copy; 2024 {COMPANY_INFO.name}. All rights reserved.
@@ -129,7 +137,7 @@ const Footer: React.FC = () => {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition-colors duration-200"
+                  className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-black hover:bg-blue-600 transition-colors duration-200"
                 >
                   <span className="text-xs font-semibold">
                     {social.name === 'LinkedIn' ? 'in' : social.name.charAt(0)}

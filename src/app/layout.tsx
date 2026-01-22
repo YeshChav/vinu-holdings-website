@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import SkipNavigation from "@/components/ui/SkipNavigation";
+import ErrorBoundary from "@/components/ui/ErrorBoundary";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -32,18 +35,28 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Vinu Holdings",
     url: "https://vinuholdings.com",
+    images: [
+      {
+        url: "https://vinuholdings.com/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Vinu Holdings - Diversified Investment Company",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Vinu Holdings - Diversified Investment Company",
     description: "Building enduring value through strategic investments and real estate development.",
     creator: "@vinuholdings",
+    images: ["https://vinuholdings.com/images/og-image.jpg"],
   },
   alternates: {
     canonical: "https://vinuholdings.com",
   },
   verification: {
-    google: "your-google-verification-code",
+    // Add your Google Search Console verification code here
+    // google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || "",
   },
 };
 
@@ -54,8 +67,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} font-sans antialiased`}>
-        {children}
+      <body className={`${inter.variable} font-sans antialiased bg-brand-blue`}>
+        <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        <ErrorBoundary>
+          <SkipNavigation />
+          {children}
+        </ErrorBoundary>
       </body>
     </html>
   );
