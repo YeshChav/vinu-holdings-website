@@ -120,13 +120,13 @@ export default function Home() {
                   {/* Content - Clean, Professional */}
                   <div className="absolute inset-0 flex flex-col justify-end p-8 z-10">
                     {/* Text Background Box for Maximum Readability */}
-                    <div className="bg-white/90 text-ink-heading border border-slate-200 shadow-sm rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
-                      <h3 className="text-2xl md:text-3xl font-bold text-ink-heading md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
+                    <div className="bg-white text-slate-900 border border-slate-300 shadow-md rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
+                      <h3 className="text-2xl md:text-3xl font-bold text-slate-900 md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
                         Equity Investments
                       </h3>
                       
                       {/* Simple List with Better Contrast */}
-                      <ul className="space-y-2 text-ink-body md:text-white/90">
+                      <ul className="space-y-2 text-slate-700 md:text-white/90">
                       <li className="flex items-center">
                         <GoldDot />
                         <span className="font-semibold">Diversified equity investments</span>
