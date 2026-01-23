@@ -29,11 +29,11 @@ export default function Home() {
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-20">
           <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold text-brand-gold mb-6 animate-in fade-in slide-in-from-bottom-4 duration-1000 drop-shadow-lg">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-brand-gold mb-6 animate-in fade-in slide-in-from-bottom-4 duration-1000 drop-shadow-lg">
               Building Enduring Value Through<br />
                 <span className="text-white bg-gradient-to-r from-blue-300 to-blue-400 bg-clip-text text-transparent">Investments & Innovation</span>
             </h1>
-            <p className="text-xl text-white mb-8 max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200 drop-shadow-md">
+            <p className="text-base sm:text-lg lg:text-xl text-white mb-8 max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200 drop-shadow-md">
               Vinu Holdings is a diversified investment company focused on public markets, private ventures, and real estate opportunities.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-400">
@@ -93,7 +93,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-ink-heading mb-4 animate-in fade-in slide-in-from-bottom-4 duration-1000">Our Investment Focus</h2>
-            <p className="text-xl text-ink-body max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
+            <p className="text-base sm:text-lg lg:text-xl text-ink-body max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
               We focus on high-performing, cash-flow generative businesses with excellent management and growth potential.
             </p>
           </div>

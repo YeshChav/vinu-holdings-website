@@ -188,6 +188,19 @@ html {
   background: var(--primary-light);
 }
 
+/* Logo notch sizing */
+.logo-notch {
+  width: min(78vw, 360px);
+  height: clamp(52px, 10vw, 64px);
+}
+
+@media (min-width: 768px) {
+  .logo-notch {
+    width: min(58vw, 420px);
+    height: clamp(64px, 9vw, 80px);
+  }
+}
+
 /* Mobile optimizations */
 @media (max-width: 768px) {
   /* Ensure touch targets are at least 44x44px */

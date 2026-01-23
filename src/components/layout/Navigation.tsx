@@ -34,7 +34,7 @@ export default function Navigation() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-around items-center h-20 px-4">
           {/* Left Navigation Links */}
-               <div className="hidden md:block -ml-16">
+               <div className="hidden lg:block -ml-16">
                  <div className="flex items-center space-x-12">
               {/* Home */}
               <Link 
@@ -69,6 +69,7 @@ export default function Navigation() {
                   aria-label="Services menu"
                   aria-expanded={isVenturesOpen}
                   aria-haspopup="true"
+                  onClick={() => setIsVenturesOpen((open) => !open)}
                   className="text-white hover:text-brand-gold text-sm font-medium transition-colors duration-200 flex items-center space-x-1 focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:outline-none rounded px-2 py-1"
                 >
                   <span>SERVICES</span>
@@ -103,6 +104,7 @@ export default function Navigation() {
                     <Link 
                       href="/equity-investments"
                       className="flex items-center px-4 py-3 text-gray-700 hover:bg-brand-gold/10 hover:text-brand-gold transition-colors duration-200"
+                      onClick={() => setIsVenturesOpen(false)}
                     >
                       <div>
                         <div className="font-medium">Equity Investments</div>
@@ -114,6 +116,7 @@ export default function Navigation() {
                       <Link 
                         href="/ventures"
                         className="flex items-center px-4 py-3 text-gray-700 hover:bg-brand-gold/10 hover:text-brand-gold transition-colors duration-200"
+                        onClick={() => setIsVenturesOpen(false)}
                       >
                         <div className="flex-1">
                           <div className="font-medium">Ventures</div>
@@ -129,6 +132,7 @@ export default function Navigation() {
                     <Link 
                       href="/cafe-ventures"
                       className="flex items-center px-4 py-3 text-gray-700 hover:bg-brand-gold/10 hover:text-brand-gold transition-colors duration-200"
+                      onClick={() => setIsVenturesOpen(false)}
                     >
                       <div>
                         <div className="font-medium">Café Ventures</div>
@@ -139,6 +143,7 @@ export default function Navigation() {
                         <Link 
                           href="/lifestyle-brands"
                           className="flex items-center px-4 py-3 text-gray-700 hover:bg-brand-gold/10 hover:text-brand-gold transition-colors duration-200"
+                          onClick={() => setIsVenturesOpen(false)}
                         >
                           <div>
                             <div className="font-medium">Lifestyle Brands</div>
@@ -151,6 +156,7 @@ export default function Navigation() {
                     <Link 
                       href="/real-estate"
                       className="flex items-center px-4 py-3 text-gray-700 hover:bg-brand-gold/10 hover:text-brand-gold transition-colors duration-200"
+                      onClick={() => setIsVenturesOpen(false)}
                     >
                       <div>
                         <div className="font-medium">Real Estate</div>
@@ -164,12 +170,12 @@ export default function Navigation() {
           </div>
 
           {/* Central Logo Section - Empty space for white polygon logo */}
-          <div className="flex items-center justify-center flex-1 md:pointer-events-none md:absolute md:left-1/2 md:-translate-x-1/2 md:inset-y-0">
+          <div className="flex items-center justify-center flex-1 lg:pointer-events-none lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:inset-y-0">
             {/* Logo removed - only white polygon logo will show */}
           </div>
 
           {/* Right Navigation Links */}
-               <div className="hidden md:block -mr-16">
+               <div className="hidden lg:block -mr-16">
                  <div className="flex items-center space-x-12">
               {/* About Us */}
               <Link 
@@ -190,7 +196,7 @@ export default function Navigation() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -213,7 +219,7 @@ export default function Navigation() {
         {isMobileMenuOpen && (
           <div 
             id="mobile-navigation"
-            className="md:hidden bg-gradient-to-b from-slate-900 to-slate-800 border-t border-slate-700/30 animate-in slide-in-from-top-2 fade-in duration-300"
+            className="lg:hidden bg-gradient-to-b from-slate-900 to-slate-800 border-t border-slate-700/30 animate-in slide-in-from-top-2 fade-in duration-300"
             role="navigation"
             aria-label="Mobile navigation menu"
           >
@@ -301,14 +307,12 @@ export default function Navigation() {
 
       {/* White polygon notch (centered) - positioned above the glowing bar */}
       <div
-        className="absolute left-1/2 -translate-x-1/2 -top-4 md:-top-6
+        className="logo-notch absolute left-1/2 -translate-x-1/2 -top-4 md:-top-6
                    bg-white shadow-[0_8px_24px_rgba(0,0,0,.15)]
                    flex items-center justify-center
                    z-[70]"
         style={{
           clipPath: "polygon(12% 0%, 88% 0%, 100% 42%, 88% 100%, 12% 100%, 0% 42%)",
-          width: "min(48vw, 420px)",
-          height: "85px",
         }}
       >
         <Link href="/" className="hover:opacity-90 transition-opacity duration-200 flex items-center justify-center w-full h-full">
@@ -317,7 +321,7 @@ export default function Navigation() {
               height={1280} 
               variant="full" 
               color="gold"
-              className="h-20 md:h-27 w-auto mt-5.5 ml-15"
+              className="h-10 sm:h-12 md:h-14 w-auto"
               key="nav-white-logo"
             />
         </Link>
@@ -325,7 +329,7 @@ export default function Navigation() {
 
       {/* Left glowing line extending from behind the logo to screen edge */}
       <div 
-        className="absolute top-0 left-0 z-40"
+        className="hidden lg:block absolute top-0 left-0 z-40"
         style={{
           right: `calc(50% + min(54vw, 480px) * 0.42)`,
           height: '18px',
@@ -341,7 +345,7 @@ export default function Navigation() {
 
       {/* Right glowing line extending from behind the logo to screen edge */}
       <div 
-        className="absolute top-0 right-0 z-40"
+        className="hidden lg:block absolute top-0 right-0 z-40"
         style={{
           left: `calc(50% - min(54vw, 480px) * 0.42)`,
           height: '18px',

@@ -114,16 +114,16 @@ const Footer: React.FC = () => {
             </div>
 
             {/* Middle - Legal Links */}
-            <div className="flex items-center space-x-6 text-sm">
-              <div className="hidden lg:block w-px h-4 bg-gray-300"></div>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-sm sm:gap-6">
+              <div className="hidden sm:block w-px h-4 bg-gray-300"></div>
               <a href="#" className="text-black hover:text-blue-600 transition-colors duration-200">
                 Privacy Policy
               </a>
-              <div className="w-px h-4 bg-gray-300"></div>
+              <div className="hidden sm:block w-px h-4 bg-gray-300"></div>
               <a href="#" className="text-black hover:text-blue-600 transition-colors duration-200">
                 Terms of Service
               </a>
-              <div className="w-px h-4 bg-gray-300"></div>
+              <div className="hidden sm:block w-px h-4 bg-gray-300"></div>
               <a href="#" className="text-black hover:text-blue-600 transition-colors duration-200">
                 Sitemap
               </a>

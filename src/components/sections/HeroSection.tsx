@@ -35,7 +35,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
               {icon}
             </div>
           )}
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-6">
             {title}
             {subtitle && (
               <>
@@ -44,7 +44,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
               </>
             )}
           </h1>
-          <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg lg:text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
             {description}
           </p>
           {(primaryButton || secondaryButton) && (
