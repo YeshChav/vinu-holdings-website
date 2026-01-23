@@ -102,31 +102,21 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
               {/* Equity Investments Card */}
               <Link href="/equity-investments" className="block group">
-                <div className="relative rounded-2xl shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500">
-                <div className="aspect-[4/3] relative">
-                  {/* Background Image */}
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat group-hover:scale-110 transition-transform duration-500"
+                {/* Mobile/Tablet Stacked Layout */}
+                <div className="lg:hidden rounded-2xl overflow-hidden bg-white shadow-xl border border-slate-200">
+                  <div
+                    className="h-44 sm:h-52 bg-cover bg-center"
                     style={{
                       backgroundImage: `url('/images/investments/equity-investments-bg.jpg')`
                     }}
                     role="img"
                     aria-label="Equity investments background showing financial markets and trading floor"
                   ></div>
-                  
-                  {/* Darker Gradient Overlay for Better Text Contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-slate-900/35 to-slate-900/10 md:from-black/70 md:via-slate-900/50 md:to-slate-900/20"></div>
-                  
-                  {/* Content - Clean, Professional */}
-                  <div className="absolute inset-0 flex flex-col justify-end p-8 z-10">
-                    {/* Text Background Box for Maximum Readability */}
-                    <div className="bg-white text-slate-900 border border-slate-300 shadow-md rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
-                      <h3 className="text-2xl md:text-3xl font-bold text-slate-900 md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
-                        Equity Investments
-                      </h3>
-                      
-                      {/* Simple List with Better Contrast */}
-                      <ul className="space-y-2 text-slate-700 md:text-white/90">
+                  <div className="p-6">
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+                      Equity Investments
+                    </h3>
+                    <ul className="space-y-2 text-slate-700">
                       <li className="flex items-center">
                         <GoldDot />
                         <span className="font-semibold">Diversified equity investments</span>
@@ -139,40 +129,72 @@ export default function Home() {
                         <GoldDot />
                         <span className="font-semibold">Long-term value creation</span>
                       </li>
-                      </ul>
-                    </div>
+                    </ul>
                   </div>
                 </div>
+
+                {/* Desktop Overlay Layout */}
+                <div className="hidden lg:block relative rounded-2xl shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500">
+                  <div className="aspect-[4/3] relative">
+                    {/* Background Image */}
+                    <div 
+                      className="absolute inset-0 bg-cover bg-center bg-no-repeat group-hover:scale-110 transition-transform duration-500"
+                      style={{
+                        backgroundImage: `url('/images/investments/equity-investments-bg.jpg')`
+                      }}
+                      role="img"
+                      aria-label="Equity investments background showing financial markets and trading floor"
+                    ></div>
+                    
+                    {/* Darker Gradient Overlay for Better Text Contrast */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-slate-900/35 to-slate-900/10 md:from-black/70 md:via-slate-900/50 md:to-slate-900/20"></div>
+                    
+                    {/* Content - Clean, Professional */}
+                    <div className="absolute inset-0 flex flex-col justify-end p-8 z-10">
+                      {/* Text Background Box for Maximum Readability */}
+                      <div className="bg-white text-slate-900 border border-slate-300 shadow-md rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
+                        <h3 className="text-2xl md:text-3xl font-bold text-slate-900 md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
+                          Equity Investments
+                        </h3>
+                        
+                        {/* Simple List with Better Contrast */}
+                        <ul className="space-y-2 text-slate-700 md:text-white/90">
+                          <li className="flex items-center">
+                            <GoldDot />
+                            <span className="font-semibold">Diversified equity investments</span>
+                          </li>
+                          <li className="flex items-center">
+                            <GoldDot />
+                            <span className="font-semibold">Growth-oriented companies</span>
+                          </li>
+                          <li className="flex items-center">
+                            <GoldDot />
+                            <span className="font-semibold">Long-term value creation</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </Link>
               
               {/* Ventures Card */}
               <Link href="/ventures" className="block group">
-                <div className="relative rounded-2xl shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500">
-                <div className="aspect-[4/3] relative">
-                  {/* Background Image */}
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat group-hover:scale-110 transition-transform duration-500"
+                {/* Mobile/Tablet Stacked Layout */}
+                <div className="lg:hidden rounded-2xl overflow-hidden bg-white shadow-xl border border-slate-200">
+                  <div
+                    className="h-44 sm:h-52 bg-cover bg-center"
                     style={{
                       backgroundImage: `url('/images/investments/ventures-bg.jpg')`
                     }}
                     role="img"
                     aria-label="Ventures background showing emerging businesses and innovation"
                   ></div>
-                  
-                  {/* Darker Gradient Overlay for Better Text Contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-slate-900/35 to-slate-900/10 md:from-black/70 md:via-slate-900/50 md:to-slate-900/20"></div>
-                  
-                  {/* Content - Clean, Professional */}
-                  <div className="absolute inset-0 flex flex-col justify-end p-8 z-10">
-                    {/* Text Background Box for Maximum Readability */}
-                    <div className="bg-white/90 text-ink-heading border border-slate-200 shadow-sm rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
-                      <h3 className="text-2xl md:text-3xl font-bold text-ink-heading md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
-                        Ventures
-                      </h3>
-                      
-                      {/* Simple List with Better Contrast */}
-                      <ul className="space-y-2 text-ink-body md:text-white/90">
+                  <div className="p-6">
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+                      Ventures
+                    </h3>
+                    <ul className="space-y-2 text-slate-700">
                       <li className="flex items-center">
                         <GoldDot />
                         <span className="font-semibold">Emerging businesses</span>
@@ -185,40 +207,72 @@ export default function Home() {
                         <GoldDot />
                         <span className="font-semibold">Strategic partnerships</span>
                       </li>
-                      </ul>
-                    </div>
+                    </ul>
                   </div>
                 </div>
+
+                {/* Desktop Overlay Layout */}
+                <div className="hidden lg:block relative rounded-2xl shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500">
+                  <div className="aspect-[4/3] relative">
+                    {/* Background Image */}
+                    <div 
+                      className="absolute inset-0 bg-cover bg-center bg-no-repeat group-hover:scale-110 transition-transform duration-500"
+                      style={{
+                        backgroundImage: `url('/images/investments/ventures-bg.jpg')`
+                      }}
+                      role="img"
+                      aria-label="Ventures background showing emerging businesses and innovation"
+                    ></div>
+                    
+                    {/* Darker Gradient Overlay for Better Text Contrast */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-slate-900/35 to-slate-900/10 md:from-black/70 md:via-slate-900/50 md:to-slate-900/20"></div>
+                    
+                    {/* Content - Clean, Professional */}
+                    <div className="absolute inset-0 flex flex-col justify-end p-8 z-10">
+                      {/* Text Background Box for Maximum Readability */}
+                      <div className="bg-white/90 text-ink-heading border border-slate-200 shadow-sm rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
+                        <h3 className="text-2xl md:text-3xl font-bold text-ink-heading md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
+                          Ventures
+                        </h3>
+                        
+                        {/* Simple List with Better Contrast */}
+                        <ul className="space-y-2 text-ink-body md:text-white/90">
+                          <li className="flex items-center">
+                            <GoldDot />
+                            <span className="font-semibold">Emerging businesses</span>
+                          </li>
+                          <li className="flex items-center">
+                            <GoldDot />
+                            <span className="font-semibold">Innovation & growth</span>
+                          </li>
+                          <li className="flex items-center">
+                            <GoldDot />
+                            <span className="font-semibold">Strategic partnerships</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </Link>
               
               {/* Real Estate Card */}
               <Link href="/real-estate" className="block group">
-                <div className="relative rounded-2xl shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500">
-                <div className="aspect-[4/3] relative">
-                  {/* Background Image */}
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat group-hover:scale-110 transition-transform duration-500"
+                {/* Mobile/Tablet Stacked Layout */}
+                <div className="lg:hidden rounded-2xl overflow-hidden bg-white shadow-xl border border-slate-200">
+                  <div
+                    className="h-44 sm:h-52 bg-cover bg-center"
                     style={{
                       backgroundImage: `url('/images/investments/real-estate-bg.jpg')`
                     }}
                     role="img"
                     aria-label="Real estate background showing property development and buildings"
                   ></div>
-                  
-                  {/* Darker Gradient Overlay for Better Text Contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-slate-900/35 to-slate-900/10 md:from-black/70 md:via-slate-900/50 md:to-slate-900/20"></div>
-                  
-                  {/* Content - Clean, Professional */}
-                  <div className="absolute inset-0 flex flex-col justify-end p-8 z-10">
-                    {/* Text Background Box for Maximum Readability */}
-                    <div className="bg-white/90 text-ink-heading border border-slate-200 shadow-sm rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
-                      <h3 className="text-2xl md:text-3xl font-bold text-ink-heading md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
-                        Real Estate
-                      </h3>
-                      
-                      {/* Simple List with Better Contrast */}
-                      <ul className="space-y-2 text-ink-body md:text-white/90">
+                  <div className="p-6">
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+                      Real Estate
+                    </h3>
+                    <ul className="space-y-2 text-slate-700">
                       <li className="flex items-center">
                         <GoldDot />
                         <span className="font-semibold">Cash-flow properties</span>
@@ -231,10 +285,52 @@ export default function Home() {
                         <GoldDot />
                         <span className="font-semibold">Long-term appreciation</span>
                       </li>
-                      </ul>
-                    </div>
+                    </ul>
                   </div>
                 </div>
+
+                {/* Desktop Overlay Layout */}
+                <div className="hidden lg:block relative rounded-2xl shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500">
+                  <div className="aspect-[4/3] relative">
+                    {/* Background Image */}
+                    <div 
+                      className="absolute inset-0 bg-cover bg-center bg-no-repeat group-hover:scale-110 transition-transform duration-500"
+                      style={{
+                        backgroundImage: `url('/images/investments/real-estate-bg.jpg')`
+                      }}
+                      role="img"
+                      aria-label="Real estate background showing property development and buildings"
+                    ></div>
+                    
+                    {/* Darker Gradient Overlay for Better Text Contrast */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-slate-900/35 to-slate-900/10 md:from-black/70 md:via-slate-900/50 md:to-slate-900/20"></div>
+                    
+                    {/* Content - Clean, Professional */}
+                    <div className="absolute inset-0 flex flex-col justify-end p-8 z-10">
+                      {/* Text Background Box for Maximum Readability */}
+                      <div className="bg-white/90 text-ink-heading border border-slate-200 shadow-sm rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
+                        <h3 className="text-2xl md:text-3xl font-bold text-ink-heading md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
+                          Real Estate
+                        </h3>
+                        
+                        {/* Simple List with Better Contrast */}
+                        <ul className="space-y-2 text-ink-body md:text-white/90">
+                          <li className="flex items-center">
+                            <GoldDot />
+                            <span className="font-semibold">Cash-flow properties</span>
+                          </li>
+                          <li className="flex items-center">
+                            <GoldDot />
+                            <span className="font-semibold">Strategic locations</span>
+                          </li>
+                          <li className="flex items-center">
+                            <GoldDot />
+                            <span className="font-semibold">Long-term appreciation</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </Link>
             </div>
