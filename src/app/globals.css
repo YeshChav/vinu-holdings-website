@@ -145,6 +145,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html, body {
+  overflow-x: hidden;
+}
+
 /* Screen reader only class */
 .sr-only {
   position: absolute;

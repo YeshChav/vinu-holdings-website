@@ -23,7 +23,7 @@ export default function Navigation() {
   return (
     <header className="relative z-40">
       {/* Dark navigation bar with subtle glow */}
-      <div className="fixed w-full top-0 left-0 z-50 bg-black shadow-lg pointer-events-auto">
+      <div className="fixed w-full top-0 left-0 z-50 bg-black shadow-lg pointer-events-auto hidden lg:block">
         {/* Unified top glowing bar that flows behind the logo */}
         <div 
           className="absolute top-0 left-0 w-full h-6 bg-white/80 blur-sm"
@@ -195,119 +195,15 @@ export default function Navigation() {
             </div>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="lg:hidden">
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={isMobileMenuOpen}
-              aria-controls="mobile-navigation"
-              className="text-white hover:text-brand-gold p-2 rounded-lg transition-colors duration-200 hover:bg-white/10 focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:outline-none"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {isMobileMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
-          </div>
+          {/* Mobile menu button handled in mobile pill header */}
         </div>
 
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <div 
-            id="mobile-navigation"
-            className="lg:hidden bg-gradient-to-b from-slate-900 to-slate-800 border-t border-slate-700/30 animate-in slide-in-from-top-2 fade-in duration-300"
-            role="navigation"
-            aria-label="Mobile navigation menu"
-          >
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              {/* Mobile Navigation Links */}
-              <Link 
-                href="/" 
-                className="block px-3 py-2 text-white hover:text-brand-gold hover:bg-white/10 rounded-lg transition-colors duration-200"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Home
-              </Link>
-              
-              <Link 
-                href="/about" 
-                className="block px-3 py-2 text-white hover:text-brand-gold hover:bg-white/10 rounded-lg transition-colors duration-200"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                About Us
-              </Link>
-              
-              {/* Mobile Services Section */}
-              <div className="px-3 py-2">
-                <div className="text-sm font-medium text-brand-gold mb-2">Services</div>
-                <div className="space-y-1 ml-4">
-                  <Link 
-                    href="/equity-investments"
-                    className="flex items-center px-3 py-2 text-white hover:text-brand-gold hover:bg-white/10 rounded-lg transition-colors duration-200"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Equity Investments
-                  </Link>
-                  
-                  <Link 
-                    href="/ventures"
-                    className="flex items-center px-3 py-2 text-white hover:text-brand-gold hover:bg-white/10 rounded-lg transition-colors duration-200"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Ventures
-                  </Link>
-                  
-                  {/* Mobile Ventures Sub-section */}
-                  <div className="px-3 py-2">
-                    <div className="text-xs font-medium text-blue-400 mb-2">Venture Projects</div>
-                    <div className="space-y-1 ml-4">
-                      <Link 
-                        href="/cafe-ventures"
-                        className="flex items-center px-3 py-2 text-white hover:text-brand-gold hover:bg-white/10 rounded-lg transition-colors duration-200"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        Café Ventures
-                      </Link>
-                      <Link 
-                        href="/lifestyle-brands"
-                        className="flex items-center px-3 py-2 text-white hover:text-brand-gold hover:bg-white/10 rounded-lg transition-colors duration-200"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        Lifestyle Brands
-                      </Link>
-                    </div>
-                  </div>
-                  
-                  <Link 
-                    href="/real-estate"
-                    className="flex items-center px-3 py-2 text-white hover:text-brand-gold hover:bg-white/10 rounded-lg transition-colors duration-200"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Real Estate
-                  </Link>
-                </div>
-              </div>
-              
-              <Link 
-                href="/contact" 
-                className="block px-3 py-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Contact
-              </Link>
-            </div>
-          </div>
-        )}
         </div>
       </div>
 
       {/* White polygon notch (centered) - positioned above the glowing bar */}
       <div
-        className="logo-notch absolute left-1/2 -translate-x-1/2 -top-4 md:-top-6
+        className="logo-notch absolute left-1/2 -translate-x-1/2 -top-4 md:-top-6 hidden lg:flex
                    bg-white shadow-[0_8px_24px_rgba(0,0,0,.15)]
                    flex items-center justify-center
                    z-[70]"
@@ -321,11 +217,130 @@ export default function Navigation() {
               height={1280} 
               variant="full" 
               color="gold"
-              className="h-10 sm:h-12 md:h-14 w-auto"
+              className="h-12 sm:h-14 md:h-16 w-auto"
               key="nav-white-logo"
             />
         </Link>
       </div>
+
+      {/* Mobile pill header */}
+      <div className="fixed top-3 left-1/2 -translate-x-1/2 z-50 lg:hidden">
+        <div className="flex items-center gap-4 bg-white/95 backdrop-blur-md shadow-xl rounded-full px-6 py-3 border border-black/10">
+          <Link href="/" className="flex items-center justify-center">
+            <Logo
+              width={1600}
+              height={640}
+              variant="full"
+              color="gold"
+              className="h-10 w-auto"
+              key="nav-mobile-logo"
+            />
+          </Link>
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+            className="text-black hover:text-brand-gold p-2 rounded-full transition-colors duration-200 hover:bg-black/5 focus:ring-2 focus:ring-brand-gold focus:outline-none"
+          >
+            <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {isMobileMenuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Navigation */}
+      {isMobileMenuOpen && (
+        <div 
+          id="mobile-navigation"
+          className="fixed top-20 left-1/2 -translate-x-1/2 w-[92vw] max-w-sm lg:hidden bg-white/95 border border-slate-200 rounded-2xl shadow-2xl animate-in slide-in-from-top-2 fade-in duration-300 z-40"
+          role="navigation"
+          aria-label="Mobile navigation menu"
+        >
+          <div className="px-2 pt-2 pb-3 space-y-1 text-ink-heading">
+            {/* Mobile Navigation Links */}
+            <Link 
+              href="/" 
+              className="block px-3 py-2 text-ink-heading hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors duration-200"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Home
+            </Link>
+            
+            <Link 
+              href="/about" 
+              className="block px-3 py-2 text-ink-heading hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors duration-200"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              About Us
+            </Link>
+            
+            {/* Mobile Services Section */}
+            <div className="px-3 py-2">
+              <div className="text-sm font-medium text-brand-gold mb-2">Services</div>
+              <div className="space-y-1 ml-4">
+                <Link 
+                  href="/equity-investments"
+                  className="flex items-center px-3 py-2 text-ink-heading hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors duration-200"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Equity Investments
+                </Link>
+                
+                <Link 
+                  href="/ventures"
+                  className="flex items-center px-3 py-2 text-ink-heading hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors duration-200"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Ventures
+                </Link>
+                
+                {/* Mobile Ventures Sub-section */}
+                <div className="px-3 py-2">
+                  <div className="text-xs font-medium text-brand-blue mb-2">Venture Projects</div>
+                  <div className="space-y-1 ml-4">
+                    <Link 
+                      href="/cafe-ventures"
+                      className="flex items-center px-3 py-2 text-ink-heading hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors duration-200"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      Café Ventures
+                    </Link>
+                    <Link 
+                      href="/lifestyle-brands"
+                      className="flex items-center px-3 py-2 text-ink-heading hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors duration-200"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      Lifestyle Brands
+                    </Link>
+                  </div>
+                </div>
+                
+                <Link 
+                  href="/real-estate"
+                  className="flex items-center px-3 py-2 text-ink-heading hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors duration-200"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Real Estate
+                </Link>
+              </div>
+            </div>
+            
+            <Link 
+              href="/contact" 
+              className="block px-3 py-2 bg-brand-blue text-white rounded-lg hover:bg-blue-900 transition-all duration-200"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Contact
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Left glowing line extending from behind the logo to screen edge */}
       <div 
