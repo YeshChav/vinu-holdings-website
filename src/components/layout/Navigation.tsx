@@ -217,7 +217,7 @@ export default function Navigation() {
               height={1280} 
               variant="full" 
               color="gold"
-              className="h-12 sm:h-14 md:h-16 w-auto"
+              className="h-[60px] sm:h-[70px] md:h-[80px] w-auto"
               key="nav-white-logo"
             />
         </Link>
@@ -232,7 +232,7 @@ export default function Navigation() {
               height={640}
               variant="full"
               color="gold"
-              className="h-10 w-auto"
+              className="h-[50px] w-auto"
               key="nav-mobile-logo"
             />
           </Link>

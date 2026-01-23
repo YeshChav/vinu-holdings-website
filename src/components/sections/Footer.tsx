@@ -19,7 +19,7 @@ const Footer: React.FC = () => {
                   height={640}
                   variant="full"
                   color="gold"
-                  className="h-28 sm:h-36 w-auto"
+                  className="h-[140px] sm:h-[180px] w-auto"
                   key="footer-gold-logo"
                 />
               </div>
