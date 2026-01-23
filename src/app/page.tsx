@@ -115,18 +115,18 @@ export default function Home() {
                   ></div>
                   
                   {/* Darker Gradient Overlay for Better Text Contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-slate-900/50 to-slate-900/20"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-slate-900/35 to-slate-900/10 md:from-black/70 md:via-slate-900/50 md:to-slate-900/20"></div>
                   
                   {/* Content - Clean, Professional */}
                   <div className="absolute inset-0 flex flex-col justify-end p-8 z-10">
                     {/* Text Background Box for Maximum Readability */}
-                    <div className="bg-black/35 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-                      <h3 className="text-2xl md:text-3xl font-bold text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
+                    <div className="bg-white/90 text-ink-heading border border-slate-200 shadow-sm rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
+                      <h3 className="text-2xl md:text-3xl font-bold text-ink-heading md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
                         Equity Investments
                       </h3>
                       
                       {/* Simple List with Better Contrast */}
-                      <ul className="space-y-2 text-white/90">
+                      <ul className="space-y-2 text-ink-body md:text-white/90">
                       <li className="flex items-center">
                         <GoldDot />
                         <span className="font-semibold">Diversified equity investments</span>
@@ -161,18 +161,18 @@ export default function Home() {
                   ></div>
                   
                   {/* Darker Gradient Overlay for Better Text Contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-slate-900/50 to-slate-900/20"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-slate-900/35 to-slate-900/10 md:from-black/70 md:via-slate-900/50 md:to-slate-900/20"></div>
                   
                   {/* Content - Clean, Professional */}
                   <div className="absolute inset-0 flex flex-col justify-end p-8 z-10">
                     {/* Text Background Box for Maximum Readability */}
-                    <div className="bg-black/35 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-                      <h3 className="text-2xl md:text-3xl font-bold text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
+                    <div className="bg-white/90 text-ink-heading border border-slate-200 shadow-sm rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
+                      <h3 className="text-2xl md:text-3xl font-bold text-ink-heading md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
                         Ventures
                       </h3>
                       
                       {/* Simple List with Better Contrast */}
-                      <ul className="space-y-2 text-white/90">
+                      <ul className="space-y-2 text-ink-body md:text-white/90">
                       <li className="flex items-center">
                         <GoldDot />
                         <span className="font-semibold">Emerging businesses</span>
@@ -207,18 +207,18 @@ export default function Home() {
                   ></div>
                   
                   {/* Darker Gradient Overlay for Better Text Contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-slate-900/50 to-slate-900/20"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-slate-900/35 to-slate-900/10 md:from-black/70 md:via-slate-900/50 md:to-slate-900/20"></div>
                   
                   {/* Content - Clean, Professional */}
                   <div className="absolute inset-0 flex flex-col justify-end p-8 z-10">
                     {/* Text Background Box for Maximum Readability */}
-                    <div className="bg-black/35 backdrop-blur-sm rounded-lg p-6 border border-white/20">
-                      <h3 className="text-2xl md:text-3xl font-bold text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
+                    <div className="bg-white/90 text-ink-heading border border-slate-200 shadow-sm rounded-lg p-6 md:bg-black/35 md:text-white md:border-white/20">
+                      <h3 className="text-2xl md:text-3xl font-bold text-ink-heading md:text-white drop-shadow-sm mb-4 group-hover:text-brand-gold transition-colors">
                         Real Estate
                       </h3>
                       
                       {/* Simple List with Better Contrast */}
-                      <ul className="space-y-2 text-white/90">
+                      <ul className="space-y-2 text-ink-body md:text-white/90">
                       <li className="flex items-center">
                         <GoldDot />
                         <span className="font-semibold">Cash-flow properties</span>
